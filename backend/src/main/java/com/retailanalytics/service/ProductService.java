@@ -10,6 +10,8 @@ import com.retailanalytics.repository.ProductRepository;
 import com.retailanalytics.repository.SaleRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.util.List;
 
@@ -31,7 +33,20 @@ public class ProductService {
     public List<Product> getAll(String search, String category) {
         String s = (search == null || search.isBlank()) ? null : search.trim();
         String c = (category == null || category.isBlank()) ? null : category.trim();
-        return productRepository.searchAndFilter(s, c);
+        Specification<Product> spec = (root, query, cb) -> {
+            var predicates = new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
+            if (s != null) {
+                String pattern = "%" + s.toLowerCase(java.util.Locale.ROOT) + "%";
+                predicates.add(cb.or(
+                        cb.like(cb.lower(root.<String>get("productName")), pattern),
+                        cb.like(cb.lower(root.<String>get("sku")), pattern)));
+            }
+            if (c != null) {
+                predicates.add(cb.equal(cb.lower(root.<String>get("category")), c.toLowerCase(java.util.Locale.ROOT)));
+            }
+            return cb.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0]));
+        };
+        return productRepository.findAll(spec, Sort.by(Sort.Direction.DESC, "productId"));
     }
 
     public Product getById(Long id) {

@@ -7,6 +7,8 @@ import com.retailanalytics.exception.ResourceNotFoundException;
 import com.retailanalytics.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -23,7 +25,21 @@ public class CustomerService {
     public List<Customer> getAll(String search, String city) {
         String s = (search == null || search.isBlank()) ? null : search.trim();
         String c = (city == null || city.isBlank()) ? null : city.trim();
-        return customerRepository.searchAndFilter(s, c);
+        Specification<Customer> spec = (root, query, cb) -> {
+            var predicates = new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
+            if (s != null) {
+                String pattern = "%" + s.toLowerCase(java.util.Locale.ROOT) + "%";
+                predicates.add(cb.or(
+                        cb.like(cb.lower(root.<String>get("customerName")), pattern),
+                        cb.like(cb.lower(root.<String>get("customerCode")), pattern),
+                        cb.like(cb.lower(root.<String>get("email")), pattern)));
+            }
+            if (c != null) {
+                predicates.add(cb.equal(cb.lower(root.<String>get("city")), c.toLowerCase(java.util.Locale.ROOT)));
+            }
+            return cb.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0]));
+        };
+        return customerRepository.findAll(spec, Sort.by(Sort.Direction.DESC, "customerId"));
     }
 
     public Customer getById(Long id) {
