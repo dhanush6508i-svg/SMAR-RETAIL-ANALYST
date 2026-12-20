@@ -498,8 +498,7 @@ public class DatasetImportService {
         if ("csv".equals(fmt)) {
             List<String> cols = headersMap.get(type);
             if (cols == null) throw new BusinessValidationException("CSV template not available for type: " + type);
-            String csv = String.join(",", cols) + "
-";
+            String csv = String.join(",", cols) + "\n";
             return csv.getBytes(StandardCharsets.UTF_8);
         }
 
