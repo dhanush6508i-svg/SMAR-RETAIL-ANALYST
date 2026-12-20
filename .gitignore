@@ -1,0 +1,25 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+*.war
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Python
+ml-service/__pycache__/
+ml-service/.venv/
+ml-service/venv/
+ml-service/.pytest_cache/
+*.pyc
+
+# Environment & IDE
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store

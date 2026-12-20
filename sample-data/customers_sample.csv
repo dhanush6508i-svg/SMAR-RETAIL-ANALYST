@@ -1,0 +1,7 @@
+customer_code,customer_name,email,phone,city
+CUST-001,Aarav Sharma,aarav.sharma@example.com,9876543210,Chennai
+CUST-002,Priya Nair,priya.nair@example.com,9845123456,Bengaluru
+CUST-003,Karthik Subramanian,karthik.s@example.com,9789012345,Coimbatore
+CUST-004,Ananya Iyer,ananya.iyer@example.com,9820198201,Mumbai
+CUST-005,Rohan Verma,rohan.verma@example.com,9811223344,Hyderabad
+CUST-006,Divya Menon,divya.menon@example.com,9940112233,Kochi

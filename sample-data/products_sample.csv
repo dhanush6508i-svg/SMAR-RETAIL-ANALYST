@@ -1,0 +1,9 @@
+sku,product_name,category,price,stock_quantity,reorder_level
+ELEC-101,Wireless Optical Mouse,Electronics,799.0,45,15
+ELEC-102,Mechanical Keyboard RGB,Electronics,2499.0,18,10
+ELEC-103,USB-C 65W Fast Charger,Electronics,1299.0,8,12
+GROC-201,Basmati Rice 5kg,Groceries,540.0,120,30
+GROC-202,Cold Pressed Groundnut Oil 1L,Groceries,285.0,64,20
+APPL-301,Cotton Polo T-Shirt (M),Apparel,699.0,35,12
+APPL-302,Running Sneakers,Apparel,1999.0,9,10
+HOME-401,Stainless Steel Water Bottle 1L,Home & Kitchen,449.0,52,15
